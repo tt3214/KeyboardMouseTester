@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Keyboard and Mouse Tester">
+  <rect width="256" height="256" rx="56" fill="#4F46E5"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="34" y="76" width="126" height="104" rx="16"/>
+    <rect x="176" y="84" width="48" height="90" rx="24"/>
+    <path d="M200 106v16M68 148h58"/>
+  </g>
+  <g fill="#FFFFFF">
+    <rect x="58" y="100" width="18" height="18" rx="4"/>
+    <rect x="88" y="100" width="18" height="18" rx="4"/>
+    <rect x="118" y="100" width="18" height="18" rx="4"/>
+  </g>
+</svg>

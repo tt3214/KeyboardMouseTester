@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>KeyboardMouseTester</AssemblyName>
+    <RootNamespace>KeyboardMouseTester</RootNamespace>
+    <Version>1.0.0</Version>
+    <FileVersion>1.0.0.0</FileVersion>
+    <Product>Keyboard and Mouse Tester</Product>
+    <Description>Checks every key and mouse button and spots double-typing, only while its window is focused.</Description>
+  </PropertyGroup>
+  <Import Project="..\shared\Utility.props" />
+</Project>
