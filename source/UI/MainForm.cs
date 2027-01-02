@@ -28,7 +28,7 @@ namespace KeyboardMouseTester.UI
         public MainForm() : this(Unit()) { }
 
         private MainForm(float unit) : base("Keyboard and Mouse Tester",
-            "Press every key and button to see that it works. Nothing is recorded or saved.", (int)Math.Ceiling(unit * KeyLayout.FullWidth))
+            "Press every key and button to see that it works. Nothing is recorded or saved.", (int)Math.Ceiling(unit * KeyLayout.FullWidth), true, false)
         {
             _session = _sample ? Session.Sample() : new Session();
             var u = ContentWidth / KeyLayout.FullWidth;
@@ -47,13 +47,13 @@ namespace KeyboardMouseTester.UI
             };
             Root.Controls.Add(_counters);
 
-            _keyboard = new KeyboardView(Theme, _session.Keys, u)
+            _keyboard = new KeyboardView(Theme, _session.Keys, u * UiScale)
             {
                 Size = new Size(ContentWidth, (int)Math.Ceiling(u * KeyLayout.Height)),
                 Margin = Padding.Empty,
             };
             Root.Controls.Add(_keyboard);
-            Root.Controls.Add(HintLabel("Blue: held now.  Green: tested.  Orange with !: possible double-typing (pressed again within " +
+            Root.Controls.Add(HintLabel("Teal: held now.  Green: tested.  Orange with !: possible double-typing (pressed again within " +
                 PressTracker.ChatterMs + " ms)."));
 
             _mouse = new MouseView(Theme, _session, new Size(ContentWidth, (int)(u * 4.6f))) { Frozen = _sample, Margin = new Padding(0, S(4), 0, S(10)) };
@@ -69,7 +69,7 @@ namespace KeyboardMouseTester.UI
                 _keyboard.Focus();
             };
             var reset = PrimaryButton("Reset", 96);
-            var close = SecondaryButton("Close", 80);
+            var close = SecondaryButton("Close");
             reset.TabStop = close.TabStop = false;
             reset.Click += (s, e) =>
             {
@@ -80,20 +80,15 @@ namespace KeyboardMouseTester.UI
                 _keyboard.Focus();
             };
             close.Click += (s, e) => Close();
-            var row = new TableLayoutPanel { ColumnCount = 2, AutoSize = true, Margin = Padding.Empty, Width = ContentWidth };
-            row.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, ContentWidth - S(96 + 80 + 8)));
-            row.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
-            row.Controls.Add(_laptop, 0, 0);
-            var buttons = new FlowLayoutPanel { AutoSize = true, WrapContents = false, Margin = Padding.Empty };
-            reset.Margin = new Padding(0, 0, S(8), 0);
-            close.Margin = Padding.Empty;
-            buttons.Controls.Add(reset);
-            buttons.Controls.Add(close);
-            row.Controls.Add(buttons, 1, 0);
+            var row = ActionRow(new Button[0], close, reset);
+            var left = (FlowLayoutPanel)row.GetControlFromPosition(0, 0);
+            _laptop.Margin = new Padding(0, S(6), 0, 0);
+            left.Controls.Add(_laptop);
             Root.Controls.Add(row);
             Root.Controls.Add(FooterLabel("Version " + Version + "  ·  Reads keys only while this window is focused. No hooks, no logging, " +
                 "no network. Alt+F4 closes."));
             Refreshed();
+            FinishLayout();
         }
 
         /// <summary>Size of one key in 96-DPI pixels, chosen so the window fits the screen.</summary>
